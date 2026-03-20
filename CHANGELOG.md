@@ -1,5 +1,18 @@
 # @martian-engineering/lossless-claw
 
+## 0.5.0
+
+### Minor Changes
+
+- [#138](https://github.com/Martian-Engineering/lossless-claw/pull/138) [`9047e49`](https://github.com/Martian-Engineering/lossless-claw/commit/9047e49a91db0e4cba83f4f1c11fc10a899e5528) Thanks [@jalehman](https://github.com/jalehman)! - Add incremental bootstrap checkpoints and large tool-output externalization.
+
+  This release speeds up restart/bootstrap by checkpointing session transcript state,
+  skipping unchanged transcript replays, and using append-only tail imports when a
+  session file only grew. It also externalizes oversized tool outputs into
+  `large_files` with compact placeholders so long-running OpenClaw sessions keep
+  their full recall surface without carrying giant inline tool payloads in the
+  active transcript.
+
 ## 0.4.0
 
 ### Minor Changes
